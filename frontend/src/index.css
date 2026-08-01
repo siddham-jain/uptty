@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+
+/*
+ * dark-only, deliberately: one coherent palette instead of two half-tuned ones,
+ * and it is the native idiom for a monitoring console.
+ * status + chrome values are the validated dark-surface set from the data-viz
+ * reference palette (contrast-checked against #1a1a19).
+ */
+@theme {
+  --color-plane: #0d0d0d;
+  --color-surface: #1a1a19;
+  --color-raised: #232320;
+  --color-hairline: rgba(255, 255, 255, 0.1);
+  --color-grid: #2c2c2a;
+
+  --color-ink: #ffffff;
+  --color-ink-secondary: #c3c2b7;
+  --color-ink-muted: #898781;
+
+  --color-up: #0ca30c;
+  --color-down: #d03b3b;
+  --color-slow: #fab219;
+  --color-pending: #52514e;
+  --color-accent: #3987e5;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-plane);
+  color: var(--color-ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2.4s ease-in-out infinite;
+}
+
+.animate-rise-in {
+  animation: rise-in 0.25s ease-out both;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.22s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
