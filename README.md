@@ -3,6 +3,8 @@
 A small full-stack uptime monitor. Register URLs, get them pinged on a schedule, and watch
 up/down state and response times on a live dashboard.
 
+![Dashboard showing four monitors in up, degraded and down states](docs/screenshots/dashboard.png)
+
 - `**/backend**` — FastAPI + SQLAlchemy (async), APScheduler for the ping loop, Postgres for storage
 - `**/frontend**` — React + TypeScript + Vite + Tailwind, served by nginx
 - `**docker-compose.yml**` — the whole thing, one command
@@ -63,6 +65,8 @@ strip right away, and the "checked …" caption resets.
 
 **6. Inspect the history.** Click a card. A panel opens with 24h uptime, a response-time chart over
 the last 50 checks, and a table of every recent check with its status code, latency and error.
+
+![Detail panel with 24h uptime, response-time chart and the recent check table](docs/screenshots/detail.png)
 
 **7. Confirm the UI reflects real API state.**
 
